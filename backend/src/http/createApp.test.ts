@@ -102,6 +102,7 @@ describe("catalogue API", () => {
     const { app } = buildApp();
     const response = await request(app).get("/api/products").query({ q: "backpack" });
     expect(response.status).toBe(200);
+    expect(response.headers["cache-control"]).toBe("no-store");
     expect(response.body.products).toHaveLength(1);
     expect(response.body.products[0].id).toBe(1);
   });

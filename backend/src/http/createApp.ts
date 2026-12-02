@@ -78,6 +78,7 @@ export function createApp(deps: AppDeps): Express {
         throw new HttpError(400, "Search term is required");
       }
       const products = await deps.products.listProducts();
+      res.set("Cache-Control", "no-store");
       res.json({ products: searchProducts(products, q), query: q.trim() });
     } catch (error) {
       next(error);

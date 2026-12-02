@@ -25,4 +25,25 @@ describe("searchProducts", () => {
     const other: Product = { ...backpack, id: 2, title: "Gold ring", description: "jewellery" };
     expect(searchProducts([backpack, other], "pack")).toEqual([backpack]);
   });
+
+  it("matches whole words, not substrings", () => {
+    const womensShirt: Product = {
+      ...backpack,
+      id: 2,
+      title: "DANVOUY Womens T Shirt",
+      description: "Casual cotton short for women",
+      category: "women's clothing"
+    };
+    const mensShirt: Product = {
+      ...backpack,
+      id: 3,
+      title: "Mens Casual Slim Fit",
+      description: "A comfortable t-shirt",
+      category: "men's clothing"
+    };
+    expect(searchProducts([backpack, womensShirt, mensShirt], "men")).toEqual([
+      backpack,
+      mensShirt
+    ]);
+  });
 });

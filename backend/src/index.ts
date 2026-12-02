@@ -10,6 +10,8 @@ const app = createApp({
   email: new SmtpEmailProvider(config.smtpHost, config.smtpPort)
 });
 
+console.log('rakesh');
+
 app.listen(config.port, () => {
   console.log(`Catalogue API listening on ${config.port}`);
 });
